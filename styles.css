@@ -92,6 +92,27 @@ ul {
   list-style: none;
 }
 
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.65rem 1.1rem;
+  background: var(--primary);
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
 /* ==========================================================================
    Header & Navigation
    ========================================================================== */
@@ -504,6 +525,49 @@ body.dark .theme-btn .icon-moon {
   border-color: var(--border-focus);
 }
 
+.project-preview {
+  margin-bottom: 1.25rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.preview-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.preview-frame {
+  fill: var(--bg-surface);
+  stroke: var(--border-color);
+  stroke-width: 1;
+}
+
+.preview-sidebar {
+  fill: var(--bg-surface-alt);
+  stroke: var(--border-color);
+  stroke-width: 1;
+}
+
+.preview-block {
+  fill: var(--bg-surface-alt);
+}
+
+.preview-muted {
+  fill: var(--border-color);
+}
+
+.preview-accent {
+  fill: var(--primary);
+  opacity: 0.22;
+}
+
+.preview-line {
+  stroke: var(--primary);
+}
+
 .project-header {
   display: flex;
   justify-content: space-between;
@@ -736,9 +800,15 @@ body.dark .theme-btn .icon-moon {
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
 .submit-btn {
   align-self: flex-start;
-  margin-top: 0.5rem;
 }
 
 .form-status {
@@ -836,5 +906,28 @@ body.dark .theme-btn .icon-moon {
     flex-direction: column;
     gap: 1rem;
     text-align: center;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+
+  .project-card:hover,
+  .btn:hover,
+  .avatar:hover,
+  .theme-btn:hover {
+    transform: none;
   }
 }

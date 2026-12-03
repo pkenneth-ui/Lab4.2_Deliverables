@@ -140,10 +140,14 @@ if (copyEmailBtn && emailDisplay) {
 }
 
 // ==========================================================================
-// Hardened Contact Form Validation & Safe Mailto Dispatch
+// Hardened Contact Form Validation, Web3Forms / Mailto & Copy Fallback
 // ==========================================================================
+// Optional: Paste your free Web3Forms public access key to send directly via API
+const WEB3FORMS_ACCESS_KEY = "";
+
 const form = document.querySelector(".contact-form");
 const statusEl = document.getElementById("form-status");
+const copyMessageBtn = document.getElementById("copy-message-btn");
 let lastSubmitTime = 0;
 let statusTimeoutId = null;
 
@@ -207,13 +211,61 @@ function setFormStatus(type, message) {
   }, 5000);
 }
 
+function validateFormInputs() {
+  const honeypot = document.getElementById("website");
+  if (honeypot && honeypot.value.trim() !== "") {
+    return { bot: true };
+  }
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("message").value.trim();
+
+  if (!name || !email || !message) {
+    setFormStatus("error", "Please fill in all fields before submitting.");
+    return null;
+  }
+
+  if (name.length > 100 || email.length > 150 || message.length > 1000) {
+    setFormStatus("error", "Input exceeds allowed character length.");
+    return null;
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  if (!emailRegex.test(email)) {
+    setFormStatus("error", "Please enter a valid email address.");
+    return null;
+  }
+
+  return { bot: false, name, email, message };
+}
+
+if (copyMessageBtn && form) {
+  copyMessageBtn.addEventListener("click", async () => {
+    const data = validateFormInputs();
+    if (!data || data.bot) return;
+
+    const formatted = `To: ${getContactEmail()}\nFrom: ${data.name} (${data.email})\n\n${data.message}`;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(formatted);
+        setFormStatus("success", "Formatted message copied! Paste it into your email app.");
+      } else {
+        setFormStatus("error", "Clipboard is unavailable in this browser.");
+      }
+    } catch {
+      setFormStatus("error", "Could not copy message to clipboard.");
+    }
+  });
+}
+
 if (form && statusEl) {
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    // Honeypot bot check
-    const honeypot = document.getElementById("website");
-    if (honeypot && honeypot.value.trim() !== "") {
+    const data = validateFormInputs();
+    if (!data) return;
+    if (data.bot) {
       form.reset();
       return;
     }
@@ -224,39 +276,41 @@ if (form && statusEl) {
       setFormStatus("error", "Please wait a few seconds before sending again.");
       return;
     }
-
-    const name = document.getElementById("name").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const message = document.getElementById("message").value.trim();
-
-    if (!name || !email || !message) {
-      setFormStatus("error", "Please fill in all fields before submitting.");
-      return;
-    }
-
-    if (name.length > 100 || email.length > 150 || message.length > 1000) {
-      setFormStatus("error", "Input exceeds allowed character length.");
-      return;
-    }
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-    if (!emailRegex.test(email)) {
-      setFormStatus("error", "Please enter a valid email address.");
-      return;
-    }
-
     lastSubmitTime = now;
 
-    // Safely compose mailto URI with encoded parameters
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+    if (WEB3FORMS_ACCESS_KEY) {
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_ACCESS_KEY,
+            name: data.name,
+            email: data.email,
+            message: data.message
+          })
+        });
+        const json = await res.json();
+        if (res.ok && json.success) {
+          setFormStatus("success", `Thank you, ${data.name}! Your message has been sent.`);
+          form.reset();
+          return;
+        }
+      } catch {
+        // Fall through to mailto fallback if network request fails
+      }
+    }
+
+    // Safe mailto fallback
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${data.name}`);
     const body = encodeURIComponent(
-      `Name: ${name}\nReply-To: ${email}\n\n${message}`
+      `Name: ${data.name}\nReply-To: ${data.email}\n\n${data.message}`
     );
     window.location.href = `mailto:${getContactEmail()}?subject=${subject}&body=${body}`;
 
     setFormStatus(
       "success",
-      `Thank you, ${name}! Opening your email client to send the message.`
+      `Thank you, ${data.name}! Opening your email client (or use Copy Message).`
     );
     form.reset();
   });

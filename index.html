@@ -5,7 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Kenneth Nicolai A. Pepino — BSIT student portfolio showcasing full-stack web apps, POS systems, and modern front-end interfaces." />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https://i.pinimg.com data:; connect-src 'self'; base-uri 'self'; form-action 'self' mailto:;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.web3forms.com; base-uri 'self'; form-action 'self' mailto:;" />
+
+  <!-- Open Graph & Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kenneth Nicolai A. Pepino | Portfolio" />
+  <meta property="og:description" content="BSIT student portfolio showcasing full-stack web apps, POS systems, and modern front-end interfaces." />
+  <meta property="og:image" content="assets/avatar.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Kenneth Nicolai A. Pepino | Portfolio" />
+  <meta name="twitter:description" content="BSIT student portfolio showcasing full-stack web apps, POS systems, and modern front-end interfaces." />
+  <meta name="twitter:image" content="assets/avatar.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
   <title>Kenneth Nicolai A. Pepino | Portfolio</title>
 
   <!-- Modern Font (Inter) -->
@@ -16,6 +28,7 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <!-- Sticky Glassmorphic Header -->
   <header class="site-header" role="banner">
     <a href="#" class="logo" aria-label="Kenneth Nicolai Pepino Portfolio">Kenneth Pepino<span>.</span></a>
@@ -47,18 +60,17 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- Hero Section -->
     <section class="hero" aria-label="Introduction">
       <div class="hero-container">
         <div class="avatar-wrapper">
           <img
             id="hero-avatar"
-            src="https://i.pinimg.com/736x/1e/09/1a/1e091ac43dbb52979853a2af89af2a7b.jpg"
+            src="assets/avatar.jpg"
             alt="Portrait of Kenneth Nicolai A. Pepino"
             class="avatar"
             loading="eager"
-            referrerpolicy="no-referrer"
           />
         </div>
         <div class="hero-badge">
@@ -163,6 +175,21 @@
       <div class="project-grid">
         <!-- Project 1: KFM Motor Parts & POS -->
         <article class="project-card" tabindex="0">
+          <div class="project-preview" aria-hidden="true">
+            <svg class="preview-svg" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="14" y="14" width="292" height="112" rx="10" class="preview-frame" />
+              <rect x="26" y="26" width="84" height="10" rx="5" class="preview-accent" />
+              <rect x="26" y="46" width="58" height="28" rx="6" class="preview-block" />
+              <rect x="92" y="46" width="58" height="28" rx="6" class="preview-block" />
+              <rect x="158" y="46" width="58" height="28" rx="6" class="preview-block" />
+              <path d="M26 108 L64 94 L102 100 L140 84 L178 90 L216 74" class="preview-line" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <rect x="230" y="26" width="64" height="88" rx="6" class="preview-sidebar" />
+              <rect x="238" y="36" width="48" height="8" rx="4" class="preview-accent" />
+              <rect x="238" y="52" width="48" height="6" rx="3" class="preview-muted" />
+              <rect x="238" y="64" width="38" height="6" rx="3" class="preview-muted" />
+              <rect x="238" y="92" width="48" height="14" rx="4" class="preview-accent" />
+            </svg>
+          </div>
           <div class="project-header">
             <div class="project-icon" aria-hidden="true">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -197,6 +224,18 @@
 
         <!-- Project 2: WonderTales -->
         <article class="project-card" tabindex="0">
+          <div class="project-preview" aria-hidden="true">
+            <svg class="preview-svg" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="14" y="14" width="292" height="112" rx="10" class="preview-frame" />
+              <circle cx="52" cy="48" r="18" class="preview-accent" />
+              <rect x="82" y="34" width="120" height="10" rx="5" class="preview-block" />
+              <rect x="82" y="52" width="180" height="7" rx="3.5" class="preview-muted" />
+              <rect x="34" y="80" width="252" height="7" rx="3.5" class="preview-muted" />
+              <rect x="34" y="94" width="210" height="7" rx="3.5" class="preview-muted" />
+              <rect x="34" y="108" width="140" height="7" rx="3.5" class="preview-muted" />
+              <path d="M254 38v16M262 34v24M270 40v12M278 36v20" class="preview-line" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </div>
           <div class="project-header">
             <div class="project-icon" aria-hidden="true">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -309,13 +348,22 @@
             <textarea id="message" name="message" rows="4" placeholder="Tell me about your project or inquiry..." maxlength="1000" required></textarea>
           </div>
 
-          <button type="submit" class="btn primary-btn submit-btn">
-            <svg class="icon btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m22 2-7 20-4-9-9-4Z"></path>
-              <path d="M22 2 11 13"></path>
-            </svg>
-            <span>Send Message</span>
-          </button>
+          <div class="form-actions">
+            <button type="submit" class="btn primary-btn submit-btn">
+              <svg class="icon btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z"></path>
+                <path d="M22 2 11 13"></path>
+              </svg>
+              <span>Send Message</span>
+            </button>
+            <button type="button" id="copy-message-btn" class="btn secondary-btn submit-btn">
+              <svg class="icon btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+              <span>Copy Message</span>
+            </button>
+          </div>
           <p id="form-status" class="form-status" aria-live="polite"></p>
         </form>
       </div>
