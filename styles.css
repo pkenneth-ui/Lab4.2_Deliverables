@@ -168,16 +168,61 @@ ul {
   width: 40px;
   height: 40px;
   background: var(--bg-surface-alt);
+  color: var(--text-primary);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   cursor: pointer;
-  font-size: 1.15rem;
-  transition: transform var(--transition-fast), background var(--transition-fast);
+  transition: transform var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 
 .theme-btn:hover {
-  transform: scale(1.08);
+  transform: scale(1.06);
   border-color: var(--border-focus);
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   Uniform SVG Icon System
+   ========================================================================== */
+.icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: block;
+}
+
+.btn-icon {
+  width: 17px;
+  height: 17px;
+}
+
+.link-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.copy-icon {
+  width: 15px;
+  height: 15px;
+  color: var(--text-muted);
+  transition: color var(--transition-fast);
+}
+
+/* Theme toggle icon visibility */
+.theme-btn .icon-sun {
+  display: none;
+}
+
+.theme-btn .icon-moon {
+  display: block;
+}
+
+body.dark .theme-btn .icon-sun {
+  display: block;
+}
+
+body.dark .theme-btn .icon-moon {
+  display: none;
 }
 
 /* ==========================================================================
@@ -226,13 +271,23 @@ ul {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.4rem 1rem;
+  gap: 0.5rem;
+  padding: 0.45rem 1.05rem;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--primary);
   background: var(--primary-light);
+  border: 1px solid rgba(37, 99, 235, 0.18);
   border-radius: var(--radius-full);
   margin-bottom: 1.25rem;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background-color: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
 }
 
 .hero-title {
@@ -270,6 +325,7 @@ ul {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   padding: 0.75rem 1.6rem;
   font-size: 0.95rem;
   font-weight: 600;
@@ -372,11 +428,30 @@ ul {
   text-align: center;
 }
 
+.skill-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
+}
+
 .skill-category h3 {
   font-size: 1.15rem;
   font-weight: 600;
-  margin-bottom: 1rem;
+  margin-bottom: 0;
   color: var(--text-primary);
+}
+
+.icon-box {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: var(--radius-sm);
 }
 
 .skill-tags {
@@ -408,7 +483,7 @@ ul {
    ========================================================================== */
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.75rem;
 }
 
@@ -437,7 +512,20 @@ ul {
 }
 
 .project-icon {
-  font-size: 2rem;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-light);
+  color: var(--primary);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+}
+
+.project-icon .icon {
+  width: 22px;
+  height: 22px;
 }
 
 .project-tags {
@@ -473,12 +561,25 @@ ul {
 .project-links {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.25rem;
   font-size: 0.9rem;
   font-weight: 600;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color);
 }
 
 .project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--primary);
+}
+
+.project-link.secondary-link {
+  color: var(--text-secondary);
+}
+
+.project-link.secondary-link:hover {
   color: var(--primary);
 }
 
@@ -525,14 +626,15 @@ ul {
 }
 
 .channel-icon {
-  font-size: 1.5rem;
   width: 44px;
   height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg-surface-alt);
+  background: var(--primary-light);
+  color: var(--primary);
   border-radius: var(--radius-md);
+  flex-shrink: 0;
 }
 
 .channel-label {
@@ -543,6 +645,37 @@ ul {
   color: var(--text-muted);
 }
 
+.channel-info {
+  min-width: 0;
+}
+
+.channel-text {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.channel-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: color var(--transition-fast);
+}
+
+.channel-link-btn:hover,
+.channel-link-btn:hover .copy-icon {
+  color: var(--primary);
+}
+
 .contact-channel a {
   color: var(--text-primary);
   font-weight: 600;
@@ -551,6 +684,17 @@ ul {
 
 .contact-channel a:hover {
   color: var(--primary);
+}
+
+/* Honeypot field (hidden from human users) */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* Contact Form */
@@ -598,6 +742,9 @@ ul {
 }
 
 .form-status {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   font-size: 0.9rem;
   font-weight: 500;
   min-height: 1.4rem;
@@ -632,6 +779,9 @@ ul {
 }
 
 .back-to-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   font-weight: 600;
   color: var(--primary);
 }
